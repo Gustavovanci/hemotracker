@@ -1,0 +1,197 @@
+/* Importa a fonte 'Inter' */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* --- DEFINIÇÃO DAS CORES (TEMA COLETOR - Baseado no Incor/HemoFlow) --- */
+:root {
+  --cor-fundo-azul: #1E3A8A; /* Azul escuro (HemoFlow) (blue-900) */
+  --cor-caixa-fundo: rgba(255, 255, 255, 0.1); /* Vidro fosco claro */
+  --cor-texto-principal: #FFFFFF;
+  --cor-texto-secundario: #E0E0E0;
+  
+  /* --- Cor Vermelha Principal do Incor --- */
+  --cor-botao-primario: #da251c; 
+  --cor-botao-primario-hover: #af1e1e; /* Vermelho mais escuro (da paleta) */
+  
+  --cor-botao-secundario: #3B82F6; /* Azul (da paleta) */
+  --cor-botao-secundario-hover: #2563EB;
+  
+  --cor-botao-acao: #10B981; /* Verde (Livre) */
+  --cor-botao-acao-hover: #059669;
+  
+  --cor-botao-voltar: #6B7280; /* Cinza */
+  --cor-botao-voltar-hover: #4B5563;
+  
+  --cor-erro: #F8D7DA;
+  --cor-texto-erro: #721C24;
+}
+
+/* --- ESTILOS GLOBAIS --- */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--cor-fundo-azul);
+  background-image: linear-gradient(145deg, var(--cor-fundo-azul) 0%, #1E40AF 100%);
+  color: var(--cor-texto-principal);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- A CAIXA CENTRAL (Design HemoFlow) --- */
+.coletor-container {
+  width: 90%;
+  max-width: 500px;
+  background-color: var(--cor-caixa-fundo);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px); /* Efeito de vidro fosco */
+  text-align: center;
+}
+
+/* --- Títulos --- */
+.coletor-container h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.coletor-container h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 1rem;
+}
+
+.coletor-container p {
+  font-size: 1.1rem;
+  color: var(--cor-texto-secundario);
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+/* --- Formulários (Inputs) --- */
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  color: #333;
+  background-color: #FFFFFF;
+  border: 1px solid #CCC;
+  border-radius: 0.5rem;
+  box-sizing: border-box; 
+}
+
+/* --- BOTÕES --- */
+.btn {
+  display: block;
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.btn:disabled {
+  background-color: #999 !important; /* Sobrescreve outras cores */
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Botão Vermelho Incor (Principal) */
+.btn-primario {
+  background-color: var(--cor-botao-primario);
+  color: white;
+}
+.btn-primario:hover {
+  background-color: var(--cor-botao-primario-hover);
+}
+
+/* Botão Azul (Seleção de Sala) */
+.btn-sala {
+  background-color: var(--cor-botao-secundario);
+  color: white;
+}
+.btn-sala:hover {
+  background-color: var(--cor-botao-secundario-hover);
+}
+
+/* Botão Verde (Ação) */
+.btn-acao {
+  background-color: var(--cor-botao-acao);
+  color: white;
+}
+.btn-acao:hover {
+  background-color: var(--cor-botao-acao-hover);
+}
+
+/* Botão Cinza (Voltar/Finalizar) */
+.btn-voltar, .btn-finalizar {
+  background-color: var(--cor-botao-voltar);
+  color: white;
+}
+.btn-voltar:hover, .btn-finalizar:hover {
+  background-color: var(--cor-botao-voltar-hover);
+}
+
+/* Botões de Ação (Etapa 3) - Lista com um botão por linha */
+.botoes-acao-lista .btn {
+  margin-bottom: 1.25rem;
+}
+
+
+/* --- Mensagens de Erro e Loading --- */
+.loading-spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-left-color: var(--cor-texto-principal);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-message {
+  background-color: var(--cor-erro);
+  color: var(--cor-texto-erro);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
